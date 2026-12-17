@@ -94,11 +94,11 @@ export function Sidebar() {
             <p className="workspace-name">{workspaceName}</p>
             <p className="workspace-user">{displayName}</p>
           </div>
-          <ChevronRight className="h-4 w-4 text-[#5a7368]" />
+          <ChevronRight className="h-4 w-4 text-[#5a7368]" aria-hidden="true" />
         </div>
       </div>
 
-      <nav className="nav-stack">
+      <nav className="nav-stack" aria-label="Main navigation">
         {navItems.map((item) => (
           <NavLink
             key={item.to}

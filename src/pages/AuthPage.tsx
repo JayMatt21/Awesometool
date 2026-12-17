@@ -215,8 +215,8 @@ export function AuthPage({ mode = "login" }: { mode?: AuthMode }) {
             </label>
           )}
 
-          {error && <div className="auth-error">{error}</div>}
-          {message && <div className="auth-success">{message}</div>}
+          {error && <div className="auth-error" role="alert">{error}</div>}
+          {message && <div className="auth-success" role="status" aria-live="polite">{message}</div>}
 
           <button type="submit" className="btn-primary auth-submit" disabled={loading}>
             {loading ? (

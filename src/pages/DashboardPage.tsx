@@ -194,7 +194,7 @@ export function DashboardPage() {
             <polyline
               points={chartPointString}
               fill="none"
-              stroke="#4f8c63"
+              stroke="#397ee7"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"

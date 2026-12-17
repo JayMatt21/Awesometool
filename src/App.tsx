@@ -46,12 +46,13 @@ function DashboardLayout() {
 
   return (
     <div className="futuristic-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Sidebar />
       <main className="page-shell">
         <div className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
           <header className="topbar mb-6">
             <div className="flex items-center gap-3">
-              <span className="status-dot" />
+              <span className="status-dot" aria-hidden="true" />
               <div>
                 <p className="eyebrow">Overview</p>
                 <h1 className="heading-main">Good morning, {displayName}</h1>
@@ -69,7 +70,9 @@ function DashboardLayout() {
             </div>
           </header>
 
-          <Outlet />
+          <div id="main-content" tabIndex={-1}>
+            <Outlet />
+          </div>
         </div>
       </main>
     </div>
@@ -104,7 +107,7 @@ function AppRoutes() {
   }, []);
 
   if (!isReady) {
-    return <div className="auth-loading">Securing your workspace...</div>;
+    return <div className="auth-loading" role="status" aria-live="polite">Securing your workspace...</div>;
   }
 
   return (
