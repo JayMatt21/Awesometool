@@ -106,7 +106,7 @@ export function AuthPage({ mode = "login" }: { mode?: AuthMode }) {
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <div className="brand-kicker">Ledger</div>
+            <div className="brand-kicker">Awesome</div>
             <div className="brand-name">LedgerConsole</div>
           </div>
         </div>
