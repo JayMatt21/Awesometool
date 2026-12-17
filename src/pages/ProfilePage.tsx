@@ -137,7 +137,7 @@ export function ProfilePage() {
   if (!profile) return <div className="auth-card profile-empty-card">{error || "No profile data found."}</div>;
 
   return (
-    <div className="profile-page">
+    <div className="profile-page page-stack">
       <div className="profile-hero card">
         <div className="profile-avatar"><UserCircle2 className="h-12 w-12" /></div>
         <div>

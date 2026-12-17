@@ -69,8 +69,8 @@ export function InvoicesPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-3">
+    <div className="page-stack">
+      <div className="summary-grid">
         <div className="card p-4"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6a7d73]">Outstanding</p><div className="mt-3 text-3xl font-semibold text-[#163d30]">₱28.4k</div></div>
         <div className="card p-4"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6a7d73]">Paid this month</p><div className="mt-3 text-3xl font-semibold text-[#163d30]">₱41.1k</div></div>
         <div className="card p-4"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6a7d73]">Average days</p><div className="mt-3 text-3xl font-semibold text-[#163d30]">12.6</div></div>
@@ -95,7 +95,7 @@ export function InvoicesPage() {
           <button type="button" className="btn-primary flex items-center gap-2" onClick={() => { setDraft(emptyInvoice); setEditingId(null); setIsFormOpen(true); }}><Plus className="h-4 w-4" /> Add invoice</button>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="data-table-scroll" role="region" aria-label="Invoice list" tabIndex={0}>
           <table className="min-w-full text-sm">
             <thead className="bg-[#f4f8f4] text-left text-[#5d7269]">
               <tr>

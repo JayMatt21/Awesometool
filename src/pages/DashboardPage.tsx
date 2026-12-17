@@ -162,7 +162,7 @@ export function DashboardPage() {
   }, [monthlyRevenue]);
 
   return (
-    <div className="space-y-6">
+    <div className="page-stack">
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {summaryCards.map(({ label, value, icon: Icon, tone, meta }) => (
           <div key={label} className="card dashboard-metric-card p-4 sm:p-5">

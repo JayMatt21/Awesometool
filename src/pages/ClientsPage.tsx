@@ -92,8 +92,8 @@ export function ClientsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="page-stack">
+      <div className="summary-grid">
         {summary.map((item) => (
           <div key={item.label} className="card metric-card p-4">
             <div className="flex items-start justify-between gap-3">
@@ -149,7 +149,7 @@ export function ClientsPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="data-table-scroll" role="region" aria-label="Client list" tabIndex={0}>
           <table className="min-w-full text-sm">
             <thead className="bg-[#f4f8f4] text-left text-[#5d7269]">
               <tr>

@@ -1656,3 +1656,70 @@ thead th {
   }
 }
 
+.page-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0.875rem;
+  align-items: stretch;
+}
+
+.summary-grid > .card {
+  min-width: 0;
+  min-height: 88px;
+}
+
+.summary-grid .metric-value,
+.summary-grid .mt-3 {
+  margin-top: 0.45rem;
+}
+
+.data-table-scroll,
+.data-list-scroll {
+  max-height: min(52vh, 34rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.data-table-scroll thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-table-scroll th,
+.data-table-scroll td {
+  padding-block: 0.625rem;
+}
+
+.data-list-scroll > div {
+  min-height: 56px;
+  padding-block: 0.625rem;
+}
+
+@media (max-width: 640px) {
+  .page-stack {
+    gap: 0.75rem;
+  }
+
+  .data-table-scroll,
+  .data-list-scroll {
+    max-height: 48vh;
+  }
+
+  .data-list-scroll > div {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .data-list-scroll > div > div:last-child {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+

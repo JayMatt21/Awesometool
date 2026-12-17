@@ -66,8 +66,8 @@ export function TimePage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-3">
+    <div className="page-stack">
+      <div className="summary-grid">
         <div className="card metric-card p-4"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6a7d73]">Logged hours</p><div className="metric-value mt-3 text-3xl font-semibold text-[#163d30]">{rows.reduce((sum, item) => sum + Number(item.duration_hours || 0), 0).toFixed(1)}h</div></div>
         <div className="card metric-card p-4"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6a7d73]">Billable</p><div className="metric-value mt-3 text-3xl font-semibold text-[#163d30]">{rows.filter((entry) => entry.is_billable).length}</div></div>
         <div className="card metric-card p-4"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6a7d73]">Avg. daily</p><div className="metric-value mt-3 text-3xl font-semibold text-[#163d30]">{rows.length ? (rows.reduce((sum, item) => sum + Number(item.duration_hours || 0), 0) / rows.length).toFixed(1) : "0.0"}h</div></div>
@@ -92,7 +92,7 @@ export function TimePage() {
           <button type="button" className="btn-primary flex items-center gap-2" onClick={() => { setDraft(emptyTime); setEditingId(null); setIsFormOpen(true); }}><Plus className="h-4 w-4" /> Add time</button>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="data-table-scroll" role="region" aria-label="Time entries" tabIndex={0}>
           <table className="min-w-full text-sm">
             <thead className="bg-[#f4f8f4] text-left text-[#5d7269]">
               <tr>

@@ -60,7 +60,7 @@ export function DocumentsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="page-stack">
       {isFormOpen && (
         <div className="card p-4">
           <div className="mb-4 flex items-center justify-between"><h3 className="text-xl font-semibold text-[#163d30]">{editingId ? "Edit document" : "Add document"}</h3><button type="button" className="btn-ghost" onClick={() => { setIsFormOpen(false); setEditingId(null); setDraft(emptyDocument); }}>Close</button></div>
@@ -79,7 +79,7 @@ export function DocumentsPage() {
           <button type="button" className="btn-primary flex items-center gap-2" onClick={() => { setDraft(emptyDocument); setEditingId(null); setIsFormOpen(true); }}><Plus className="h-4 w-4" /> Add document</button>
         </div>
 
-        <div className="divide-y divide-[#edf2ee]">
+        <div className="data-list-scroll divide-y divide-[#edf2ee]" role="region" aria-label="Document list" tabIndex={0}>
           {loading ? <div className="px-4 py-8 text-center text-[#64776a]">Loading documents...</div> : rows.map((document) => (
             <div key={document.id} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#f7faf7]">
               <div>

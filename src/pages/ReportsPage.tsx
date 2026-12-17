@@ -43,8 +43,8 @@ export function ReportsPage() {
   }, []);
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="page-stack">
+      <div className="summary-grid">
         {loading ? (
           <div className="card p-4 md:col-span-2 xl:col-span-4">Loading reports...</div>
         ) : cards.map((card) => (
